@@ -1,0 +1,409 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #D8F3DC,
+        #B7E4C7,
+        #95D5B2
+    );
+
+    color:#333;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+/*====================
+COLORES
+====================*/
+
+:root{
+
+    --verde1:#2D6A4F;
+    --verde2:#40916C;
+    --verde3:#52B788;
+    --verde4:#74C69D;
+    --verde5:#95D5B2;
+    --verde6:#D8F3DC;
+
+    --blanco:#ffffff;
+
+    --gris:#555;
+
+    --sombra:0 10px 25px rgba(0,0,0,.12);
+
+}
+
+/*====================
+LAYOUT
+====================*/
+
+.container{
+
+    display:grid;
+
+    grid-template-columns:250px 1fr;
+
+    grid-template-areas:
+
+    "sidebar main";
+
+    min-height:100vh;
+
+}
+
+/*====================
+SIDEBAR
+====================*/
+
+.sidebar{
+
+    grid-area:sidebar;
+
+    position:sticky;
+
+    top:0;
+
+    height:100vh;
+
+    background:linear-gradient(
+        180deg,
+        var(--verde1),
+        var(--verde2)
+    );
+
+    padding:25px;
+
+    box-shadow:var(--sombra);
+
+}
+
+/*====================
+LOGO
+====================*/
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+.logo h1{
+
+    color:white;
+
+    font-size:30px;
+
+}
+
+.logo p{
+
+    color:#D8F3DC;
+
+    font-size:14px;
+
+}
+
+/*====================
+BOTONES
+====================*/
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.menu a{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    transition:.35s;
+
+    font-weight:600;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    background:rgba(255,255,255,.12);
+
+}
+
+.menu a:hover{
+
+    background:white;
+
+    color:var(--verde1);
+
+    transform:translateX(8px);
+
+}
+
+.menu .activo{
+
+    background:white;
+
+    color:var(--verde1);
+
+}
+
+/*====================
+CONTENIDO
+====================*/
+
+.main{
+
+    grid-area:main;
+
+    padding:35px;
+
+}
+
+/*====================
+HEADER
+====================*/
+
+.header{
+
+    background:linear-gradient(
+        135deg,
+        var(--verde1),
+        var(--verde4)
+    );
+
+    color:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    margin-bottom:25px;
+
+    box-shadow:var(--sombra);
+
+}
+
+.header h1{
+
+    font-size:42px;
+
+    margin-bottom:10px;
+
+}
+
+.header p{
+
+    font-size:18px;
+
+}
+
+/*====================
+TARJETAS
+====================*/
+
+.card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    box-shadow:var(--sombra);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.card h2{
+
+    color:var(--verde1);
+
+    margin-bottom:15px;
+
+}
+
+.card p{
+
+    line-height:1.8;
+
+    color:var(--gris);
+
+}
+
+/*====================
+HERO DEL INDEX
+====================*/
+
+.hero{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:40px;
+
+}
+
+.hero-text{
+
+    flex:1;
+
+}
+
+.hero-text h1{
+
+    font-size:48px;
+
+    margin-bottom:20px;
+
+}
+
+.hero-text p{
+
+    font-size:19px;
+
+    line-height:1.8;
+
+}
+
+.hero-image{
+
+    flex:1;
+
+    text-align:center;
+
+}
+
+.hero-image img{
+
+    width:100%;
+
+    max-width:420px;
+
+    border-radius:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+    transition:.4s;
+
+}
+
+.hero-image img:hover{
+
+    transform:scale(1.05);
+
+}
+
+.hero-btn{
+
+    display:inline-block;
+
+    margin-top:30px;
+
+    background:white;
+
+    color:#2D6A4F;
+
+    text-decoration:none;
+
+    padding:14px 28px;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.hero-btn:hover{
+
+    background:#D8F3DC;
+
+    transform:translateY(-3px);
+
+}
+
+/*====================
+RESPONSIVE
+====================*/
+
+@media(max-width:900px){
+
+.hero{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.hero-text h1{
+
+font-size:36px;
+
+}
+
+.hero-image img{
+
+max-width:300px;
+
+}
+
+}
+
+.hero-img{
+
+    width:100%;
+
+    max-width:500px;
+
+    display:block;
+
+    margin:30px auto;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+
+}
